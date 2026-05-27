@@ -1,0 +1,1210 @@
+/* ============================================
+   iOS-Inspired Design System
+   Primary: #cf9a9a (Rose Gold) — unchanged
+   ============================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ============================================
+   CSS Custom Properties (Design Tokens)
+   ============================================ */
+:root {
+    /* Primary Brand Color — UNCHANGED */
+    --color-primary: #cf9a9a;
+    --color-secondary: #e2b4b4;
+    --color-primary-soft: rgba(207, 154, 154, 0.15);
+    --color-primary-glow: rgba(207, 154, 154, 0.35);
+
+    /* Premium Deep Black Palette */
+    --bg-main: #050505;
+    --bg-elevated: #0d0d0d;
+    --bg-card: rgba(18, 18, 18, 0.65);
+    --bg-secondary: rgba(28, 28, 28, 0.5);
+    --bg-tertiary: rgba(40, 40, 40, 0.4);
+    --bg-nav: rgba(5, 5, 5, 0.85);
+
+    /* Text */
+    --text-primary: #ffffff;
+    --text-secondary: rgba(235, 235, 245, 0.6);
+    --text-tertiary: rgba(235, 235, 245, 0.3);
+    --text-label: rgba(235, 235, 245, 0.48);
+
+    /* Borders */
+    --border-color: rgba(255, 255, 255, 0.1);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --separator: rgba(84, 84, 88, 0.65);
+
+    /* iOS Border Radii */
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 26px;
+    --radius-2xl: 32px;
+
+    /* Blur */
+    --blur-sm: 12px;
+    --blur-md: 24px;
+    --blur-lg: 40px;
+    --blur-xl: 60px;
+
+    /* Shadow */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.5);
+    --shadow-primary: 0 8px 30px rgba(207, 154, 154, 0.25);
+
+    /* Transitions */
+    --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-ios: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --duration-fast: 200ms;
+    --duration-normal: 350ms;
+    --duration-slow: 500ms;
+    /* Light Mode Tokens */
+    --bg-main-light: #F2F2F7;
+    --bg-card-light: rgba(255, 255, 255, 0.82);
+    --bg-nav-light: rgba(255, 255, 255, 0.75);
+    --text-primary-light: #000000;
+    --text-secondary-light: #3c3c4399;
+}
+
+[data-theme="light"] {
+    --bg-main: var(--bg-main-light);
+    --bg-elevated: #ffffff;
+    --bg-card: var(--bg-card-light);
+    --bg-secondary: #e5e5ea;
+    --bg-tertiary: #d1d1d6;
+    --bg-nav: var(--bg-nav-light);
+    --text-primary: var(--text-primary-light);
+    --text-secondary: var(--text-secondary-light);
+    --border-color: rgba(0, 0, 0, 0.1);
+    --border-strong: rgba(0, 0, 0, 0.15);
+}
+
+/* iOS Light Mode */
+[data-theme="light"] {
+    --bg-main: #f2f2f7;
+    --bg-elevated: #ffffff;
+    --bg-card: rgba(255, 255, 255, 0.82);
+    --bg-secondary: rgba(242, 242, 247, 0.85);
+    --bg-tertiary: rgba(229, 229, 234, 0.7);
+    --bg-nav: rgba(242, 242, 247, 0.85);
+
+    --text-primary: #000000;
+    --text-secondary: rgba(60, 60, 67, 0.6);
+    --text-tertiary: rgba(60, 60, 67, 0.3);
+    --text-label: rgba(60, 60, 67, 0.48);
+
+    --border-color: rgba(60, 60, 67, 0.12);
+    --border-strong: rgba(60, 60, 67, 0.22);
+    --separator: rgba(198, 198, 200, 1);
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.12);
+    --shadow-primary: 0 8px 30px rgba(207, 154, 154, 0.3);
+}
+
+/* ============================================
+   Base Reset & Body
+   ============================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-main);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.01em;
+    padding-bottom: 100px;
+    /* Safe space for Bottom Tab Bar */
+    font-feature-settings: 'kern' 1, 'liga' 1;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+[data-theme="dark"] body {
+    background: radial-gradient(circle at 50% -20%, #1a1a1a 0%, #050505 80%);
+}
+
+#products,
+#categories {
+    background: transparent !important;
+}
+
+/* ============================================
+   Typography Utilities
+   ============================================ */
+.text-primary {
+    color: var(--text-primary) !important;
+}
+
+.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+/* ============================================
+   iOS Scrollbar
+   ============================================ */
+::-webkit-scrollbar {
+    width: 0px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--separator);
+    border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+}
+
+/* ============================================
+   iOS Glassmorphism
+   ============================================ */
+.glass {
+    background: var(--bg-card);
+    backdrop-filter: blur(var(--blur-md)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--blur-md)) saturate(180%);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+}
+
+.glass-dark {
+    background: var(--bg-nav);
+    backdrop-filter: blur(var(--blur-lg)) saturate(200%);
+    -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(200%);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* ============================================
+   Dynamic Background
+   ============================================ */
+.ios-bg-blob {
+    background: radial-gradient(ellipse at 20% 20%, rgba(207, 154, 154, 0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 80%, rgba(226, 180, 180, 0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 60% 10%, rgba(207, 154, 154, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+/* ============================================
+   Navigation — iOS Style
+   ============================================ */
+#mainNav {
+    background: var(--bg-nav) !important;
+    backdrop-filter: blur(var(--blur-lg)) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(200%) !important;
+    border-bottom: 0.5px solid var(--separator) !important;
+    transition: all var(--duration-normal) var(--ease-ios);
+}
+
+/* ============================================
+   iOS Product Cards
+   ============================================ */
+.product-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(var(--blur-sm)) saturate(150%);
+    -webkit-backdrop-filter: blur(var(--blur-sm)) saturate(150%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl) !important;
+    box-shadow: var(--shadow-md);
+    transition: transform var(--duration-normal) var(--spring),
+        box-shadow var(--duration-normal) var(--ease-ios),
+        border-color var(--duration-normal) var(--ease-ios);
+    overflow: hidden;
+    will-change: transform;
+}
+
+.product-card h3 {
+    color: var(--text-primary);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.product-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: var(--shadow-lg), 0 0 0 1px var(--color-primary-glow);
+    border-color: rgba(207, 154, 154, 0.3);
+}
+
+.product-card:active {
+    transform: scale(0.97);
+    transition-duration: var(--duration-fast);
+}
+
+/* ============================================
+   Product Image Container
+   ============================================ */
+.product-image-container {
+    overflow: hidden;
+    position: relative;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.product-image-container img {
+    transition: transform 0.6s var(--ease-ios);
+    will-change: transform;
+}
+
+.product-card:hover .product-image-container img {
+    transform: scale(1.07);
+}
+
+/* ============================================
+   Add to Cart Overlay
+   ============================================ */
+.add-to-cart-overlay {
+    opacity: 0;
+    transition: opacity var(--duration-normal) var(--ease-ios);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.4) !important;
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+}
+
+.product-card:hover .add-to-cart-overlay {
+    opacity: 1;
+}
+
+/* ============================================
+   Category Buttons — iOS Segmented
+   ============================================ */
+.category-btn {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg) !important;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: all var(--duration-fast) var(--spring);
+    backdrop-filter: blur(var(--blur-sm));
+}
+
+.category-btn:hover {
+    background: var(--color-primary-soft);
+    border-color: var(--color-primary);
+    transform: scale(1.04);
+}
+
+.category-btn:active {
+    transform: scale(0.96);
+}
+
+.category-active {
+    background: var(--color-primary) !important;
+    color: #000000 !important;
+    border-color: var(--color-primary) !important;
+    box-shadow: var(--shadow-primary) !important;
+    font-weight: 700 !important;
+}
+
+/* ============================================
+   iOS-Style Inputs
+   ============================================ */
+input,
+textarea,
+select {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-md) !important;
+    font-family: 'Inter', system-ui, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    transition: all var(--duration-fast) var(--ease-ios) !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--color-primary) !important;
+    box-shadow: 0 0 0 3px var(--color-primary-soft) !important;
+    background: var(--bg-elevated) !important;
+    outline: none !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-label) !important;
+}
+
+[data-theme="light"] input,
+[data-theme="light"] textarea,
+[data-theme="light"] select {
+    background: rgba(255, 255, 255, 0.9) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+/* ============================================
+   iOS Modal Sheets
+   ============================================ */
+#productModal>div:nth-child(2),
+#checkoutModal>div:nth-child(2),
+#successModal>div:nth-child(2),
+#trackingModal>div:nth-child(2) {
+    background: var(--bg-card) !important;
+    backdrop-filter: blur(var(--blur-xl)) saturate(200%) !important;
+    -webkit-backdrop-filter: blur(var(--blur-xl)) saturate(200%) !important;
+    border: 1px solid var(--border-strong) !important;
+    box-shadow: var(--shadow-lg) !important;
+    border-radius: var(--radius-2xl) !important;
+}
+
+/* iOS Bottom Sheet on Mobile */
+@media (max-width: 640px) {
+
+    #checkoutModal>div:nth-child(2),
+    #trackingModal>div:nth-child(2),
+    #successModal>div:nth-child(2) {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        border-radius: var(--radius-2xl) var(--radius-2xl) 0 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        animation: sheet-up 0.4s var(--spring) both;
+    }
+
+    #productModal>div:nth-child(2) {
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0 !important;
+    }
+}
+
+@keyframes sheet-up {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* iPhone-style sheet handle */
+#checkoutModal>div:nth-child(2)::before,
+#trackingModal>div:nth-child(2)::before,
+#successModal>div:nth-child(2)::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 4px;
+    background: var(--separator);
+    border-radius: 100px;
+    margin: 10px auto 0;
+}
+
+/* ============================================
+   Sidebar (Cart / Wishlist)
+   ============================================ */
+#cartContent,
+#wishlistContent {
+    background: var(--bg-elevated) !important;
+    backdrop-filter: blur(var(--blur-xl)) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(var(--blur-xl)) saturate(180%) !important;
+    border-left: 0.5px solid var(--separator) !important;
+    border-radius: var(--radius-2xl) 0 0 var(--radius-2xl) !important;
+}
+
+/* Sidebar Animation */
+#cartContent.cart-open,
+#wishlistContent.cart-open {
+    transform: translateX(0);
+}
+
+/* ============================================
+   iOS Button Styles
+   ============================================ */
+
+/* Primary Action Button */
+.ios-btn-primary {
+    background: var(--color-primary);
+    color: #000000;
+    font-weight: 700;
+    border-radius: var(--radius-xl) !important;
+    border: none;
+    transition: all var(--duration-fast) var(--spring);
+    position: relative;
+    overflow: hidden;
+}
+
+.ios-btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.15), transparent);
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.ios-btn-primary:hover {
+    filter: brightness(1.1);
+    transform: scale(1.02);
+    box-shadow: var(--shadow-primary);
+}
+
+.ios-btn-primary:active {
+    transform: scale(0.96);
+    filter: brightness(0.95);
+    transition-duration: 100ms;
+}
+
+/* Secondary Button */
+.ios-btn-secondary {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl) !important;
+    font-weight: 600;
+    transition: all var(--duration-fast) var(--spring);
+}
+
+.ios-btn-secondary:hover {
+    background: var(--bg-tertiary);
+    transform: scale(1.02);
+}
+
+.ios-btn-secondary:active {
+    transform: scale(0.96);
+    transition-duration: 100ms;
+}
+
+/* Icon Buttons (navbar) */
+.ios-icon-btn {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    transition: all var(--duration-fast) var(--spring);
+}
+
+.ios-icon-btn:hover {
+    background: var(--bg-tertiary);
+    transform: scale(1.08);
+}
+
+.ios-icon-btn:active {
+    transform: scale(0.92);
+    transition-duration: 80ms;
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s var(--spring) forwards;
+}
+
+@keyframes spring-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.85) translateY(20px);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.03) translateY(-4px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.spring-in {
+    animation: spring-in 0.5s var(--ease-ios) both;
+}
+
+/* iOS Pulse for loading */
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+.animate-pulse {
+    animation: pulse 1.8s var(--ease-ios) infinite;
+}
+
+/* ============================================
+   Price Range Slider
+   ============================================ */
+#priceRangeInput {
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+#priceRangeInput::-webkit-slider-track {
+    background: var(--bg-tertiary);
+    border-radius: 100px;
+    height: 4px;
+}
+
+#priceRangeInput::-webkit-slider-thumb {
+    background: var(--color-primary);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 0 0 3px rgba(207, 154, 154, 0.2);
+    transition: transform 0.15s var(--spring);
+}
+
+#priceRangeInput::-webkit-slider-thumb:hover {
+    transform: scale(1.25);
+}
+
+/* ============================================
+   Variant Pills — iOS Capsule Style
+   ============================================ */
+.variant-pill {
+    transition: all var(--duration-fast) var(--spring);
+    cursor: pointer;
+    border: 1.5px solid var(--border-color);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg) !important;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    backdrop-filter: blur(var(--blur-sm));
+}
+
+.variant-pill:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+    transform: scale(1.05);
+}
+
+.variant-pill:active {
+    transform: scale(0.94);
+}
+
+.variant-pill.selected {
+    background: var(--color-primary) !important;
+    color: #000000 !important;
+    border-color: var(--color-primary) !important;
+    font-weight: 700 !important;
+    box-shadow: var(--shadow-primary) !important;
+    transform: scale(1.05);
+}
+
+/* ============================================
+   Modal Buttons
+   ============================================ */
+.modal-btn {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    border-radius: var(--radius-md) !important;
+    transition: all var(--duration-fast) var(--spring);
+    font-weight: 500;
+}
+
+.modal-btn:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    transform: scale(1.04);
+}
+
+.modal-btn:active {
+    transform: scale(0.96);
+}
+
+/* ============================================
+   Social Buttons
+   ============================================ */
+.fb-post-btn {
+    background: #1877f2;
+    color: white;
+    box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3);
+    border-radius: var(--radius-lg) !important;
+    font-weight: 600;
+    transition: all var(--duration-fast) var(--spring);
+}
+
+.fb-post-btn:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 24px rgba(24, 119, 242, 0.4);
+}
+
+.fb-post-btn:active {
+    transform: scale(0.96);
+}
+
+/* ============================================
+   iOS Image Zoom (Modal Gallery)
+   ============================================ */
+.zoom-container {
+    position: relative;
+    overflow: hidden;
+    cursor: zoom-in;
+    border-radius: var(--radius-xl);
+    aspect-ratio: 1/1;
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-sm);
+}
+
+.zoom-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s cubic-bezier(0.2, 0, 0.2, 1), opacity 0.3s ease;
+    transform-origin: center center;
+    will-change: transform;
+}
+
+.zoom-container:hover .zoom-image {
+    transform: scale(2.5);
+    cursor: none;
+    filter: brightness(1.05) contrast(1.1);
+}
+
+@media (hover: none) {
+    .zoom-container:hover .zoom-image {
+        transform: scale(1);
+    }
+
+    .add-to-cart-overlay {
+        opacity: 1 !important;
+        background: rgba(0, 0, 0, 0.25) !important;
+        backdrop-filter: none !important;
+    }
+
+    .add-to-cart-overlay span {
+        display: none;
+    }
+}
+
+.zoom-cursor {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    pointer-events: none;
+    display: none;
+    z-index: 10;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.15);
+    background: transparent;
+    transition: width 0.25s ease, height 0.25s ease;
+}
+
+.zoom-container:hover .zoom-cursor {
+    display: block;
+}
+
+/* ============================================
+   Thumbnails
+   ============================================ */
+.thumbnails-grid {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.thumbnails-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.thumbnail-item {
+    width: 58px;
+    height: 58px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all var(--duration-fast) var(--spring);
+    flex-shrink: 0;
+}
+
+.thumbnail-item:hover {
+    border-color: var(--color-secondary);
+    transform: scale(1.08);
+}
+
+.thumbnail-item.active {
+    border-color: var(--color-primary);
+    transform: scale(1.1);
+    box-shadow: 0 0 0 2px var(--color-primary-soft), var(--shadow-sm);
+}
+
+.thumbnail-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ============================================
+   Floating WhatsApp
+   ============================================ */
+@keyframes whatsapp-bounce {
+
+    0%,
+    100% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-8px) scale(1.05);
+    }
+}
+
+.whatsapp-float {
+    animation: whatsapp-bounce 3s var(--ease-ios) infinite;
+}
+
+/* ============================================
+   Order Tracking Steps
+   ============================================ */
+.tracking-step {
+    position: relative;
+    padding-left: 28px;
+}
+
+.tracking-step::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--separator);
+    border-radius: 100px;
+}
+
+.tracking-step.active::before {
+    background: var(--color-primary);
+    box-shadow: 0 0 8px var(--color-primary-glow);
+}
+
+/* ============================================
+   Checkout Form
+   ============================================ */
+.form-input {
+    transition: all var(--duration-fast) var(--ease-ios);
+    border-radius: var(--radius-md) !important;
+}
+
+.form-input:focus {
+    box-shadow: 0 0 0 3px var(--color-primary-soft) !important;
+    transform: scale(1.005);
+}
+
+/* ============================================
+   Scrollbar Hide Utility
+   ============================================ */
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* ============================================
+   iOS Aspect Ratio Image
+   ============================================ */
+.aspect-square-img {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+/* ============================================
+   Section Contrast (Light Mode)
+   ============================================ */
+[data-theme="light"] #products {
+    background-color: var(--bg-secondary) !important;
+}
+
+[data-theme="light"] .text-slate-400 {
+    color: var(--text-secondary) !important;
+}
+
+[data-theme="light"] input,
+[data-theme="light"] textarea {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: var(--text-primary) !important;
+}
+
+/* ============================================
+   iOS Hero Gradient Text
+   ============================================ */
+/* ---- Logo Round Style ---- */
+.logo-round {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.logo-round img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Fill the circle fully */
+}
+
+/* ---- Compact Full Width Bottom Tab Bar ---- */
+.bottom-tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+    background: #0a0a0a;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    /* Items kache kache anar jonno */
+    align-items: center;
+    gap: 15px;
+    /* Items er moddhe distance */
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #8e8e93;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    width: 65px;
+    /* Fixed width for compact grouping */
+    height: 100%;
+    text-decoration: none !important;
+    position: relative;
+}
+
+.tab-item i {
+    font-size: 18px;
+    margin-bottom: 2px;
+}
+
+.tab-item.active {
+    color: var(--color-primary);
+}
+
+/* Active Dot Indicator (as seen in image) */
+.tab-item.active::after {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 12px;
+}
+
+.ios-gradient-text {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ============================================
+   iOS Card Highlight (top edge glow)
+   ============================================ */
+.ios-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(var(--blur-md)) saturate(180%);
+    -webkit-backdrop-filter: blur(var(--blur-md)) saturate(180%);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-md);
+    position: relative;
+    overflow: hidden;
+    transition: all var(--duration-normal) var(--ease-ios);
+}
+
+.ios-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+    border-radius: 0 0 100px 100px;
+}
+
+/* ============================================
+   iOS Nav Pill (active link indicator)
+   ============================================ */
+.nav-link {
+    position: relative;
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    transition: all var(--duration-fast) var(--ease-ios);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+}
+
+.nav-link:hover {
+    background: var(--color-primary-soft);
+    color: var(--color-primary) !important;
+}
+
+.nav-link.active-link {
+    color: var(--color-primary) !important;
+}
+
+/* ============================================
+   RESPONSIVE — Mobile First
+   ============================================ */
+
+/* ---- FLUID TYPOGRAPHY & SPACING ---- */
+html {
+    font-size: 16px;
+}
+
+@media (max-width: 640px) {
+    html {
+        font-size: 14px;
+    }
+}
+
+/* ---- SMALL MOBILE (≤ 390px) ---- */
+@media (max-width: 390px) {
+    #home {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    #home h1 {
+        font-size: 2rem !important;
+    }
+
+    #home .stats-row {
+        gap: 0.75rem !important;
+    }
+
+    #home .stats-row .text-2xl {
+        font-size: 1.2rem !important;
+    }
+
+    .product-card-info {
+        padding: 0.5rem 0.6rem !important;
+    }
+
+    .product-name {
+        font-size: 0.78rem !important;
+    }
+
+    .product-price {
+        font-size: 0.9rem !important;
+    }
+}
+
+/* ---- MOBILE (≤ 640px) ---- */
+@media (max-width: 640px) {
+
+    /* Hero */
+    #home {
+        padding-top: 3rem;
+        padding-bottom: 3.5rem;
+    }
+
+    #home h1 {
+        font-size: 2.5rem;
+        letter-spacing: -0.04em;
+        margin-bottom: 1rem;
+    }
+
+    #home p {
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+        padding: 0 1rem;
+    }
+
+    /* Buttons */
+    .ios-btn-primary,
+    .ios-btn-secondary {
+        width: 100% !important;
+        justify-content: center;
+        padding: 1rem !important;
+        font-size: 0.95rem !important;
+    }
+
+    /* Category scroll */
+    #categoriesList {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        padding: 0 4px 12px !important;
+        gap: 8px !important;
+    }
+
+    .category-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        font-size: 0.85rem !important;
+    }
+
+    /* Product Grid - Consistent 2 Columns */
+    #productsGrid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+        padding: 0 4px !important;
+    }
+
+    /* Modals as Bottom Sheets */
+    .modal-sheet {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        border-radius: 24px 24px 0 0 !important;
+        max-height: 94vh !important;
+        margin: 0 !important;
+        border: none !important;
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5) !important;
+        animation: slideUp 0.4s var(--spring) forwards !important;
+    }
+
+    @keyframes slideUp {
+        from {
+            transform: translateY(100%);
+        }
+
+        to {
+            transform: translateY(0);
+        }
+    }
+
+    /* Sidebars as Sheets */
+    .sidebar-sheet {
+        height: 85vh !important;
+        border-radius: 28px 28px 0 0 !important;
+        top: auto !important;
+        bottom: 0 !important;
+        transform: translateY(100%) !important;
+    }
+
+    .sidebar-sheet.cart-open {
+        transform: translateY(0) !important;
+    }
+}
+
+/* ---- TABLET (641px – 1023px) ---- */
+@media (min-width: 641px) and (max-width: 1023px) {
+    #productsGrid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 20px !important;
+    }
+
+    #home h1 {
+        font-size: 3.5rem;
+    }
+}
+
+/* ---- DESKTOP (≥ 1024px) ---- */
+@media (min-width: 1024px) {
+    #productsGrid {
+        grid-template-columns: repeat(3, 1fr) !important;
+    }
+}
+
+@media (min-width: 1280px) {
+    #productsGrid {
+        grid-template-columns: repeat(4, 1fr) !important;
+    }
+}
+
+/* Safe Area Helper */
+@supports (padding: max(0px)) {
+    .p-safe-bottom {
+        padding-bottom: max(1.5rem, calc(1rem + env(safe-area-inset-bottom))) !important;
+    }
+}
+
+/* Touch-friendly tap targets */
+@media (hover: none) {
+    .ios-icon-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    .category-btn {
+        min-height: 44px;
+    }
+
+    .variant-pill {
+        min-height: 42px;
+    }
+
+    .thumbnail-item {
+        width: 54px;
+        height: 54px;
+    }
+
+    /* Disable hover zoom on touch */
+    .zoom-container:hover .zoom-image {
+        transform: scale(1);
+        cursor: default;
+    }
+
+    .zoom-cursor {
+        display: none !important;
+    }
+
+    /* Card hover effects off on touch */
+    .product-card:hover {
+        transform: none;
+        box-shadow: var(--shadow-md);
+        border-color: var(--border-color);
+    }
+
+    .product-card:hover .product-image-container img {
+        transform: none;
+    }
+}
